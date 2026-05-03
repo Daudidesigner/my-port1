@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniPlace - Internship and Field Placement System</title>
+<link rel="icon" type="image/png" href="chat logo.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}z
+
+body {
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;   /* IMPORTANT */
+    top: 0;            /* stick to top */
+    width: 100%;       /* full width */
+    z-index: 1000;     /* stay above other elements */
+}
+
+nav h1 {
+    color: #2563eb;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+}
+
+nav a:hover {
+    color: #cfcfcf;
+    color: #2563eb;
+}
+
+/* HERO */
+.hero {
+    position:relative;
+    height: 90vh;
+    background: linear-gradient(to right, #2563eb, #1e40af);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    overflow: hidden;
+}
+.hero-img{
+    position:absolute;
+    right: -40px;
+    bottom: 0;
+    height: 500px;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+}
+
+.hero-text h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    z-index: 2; /* keep above image */
+}
+
+.hero-text p {
+    margin-bottom: 20px;
+    font-size: 18px;
+    z-index: 2; /* keep above image */
+}
+
+.hero button {
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    color: #2563eb;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.hero button:hover {
+    background: gray;
+    color: white;
+    box-shadow: 0 0 12px gray;
+}
+
+/* FEATURES */
+.features {
+    padding: 60px;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+}
+
+.feature-box {
+    display: flex;
+    justify-content: space-around;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 30%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.card:hover {
+    background: #f0f0f0;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+/* JOBS */
+.jobs {
+    padding: 60px;
+}
+
+.job-list {
+    display: flex;
+    gap: 20px;
+}
+
+.job {
+    background: white;
+    padding: 20px;
+    flex: 1;
+    border-radius: 10px;
+}
+
+.job:hover {
+    background: #f0f0f0;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.job button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 5px;
+}
+
+.job button:hover {
+    background: #1e3280;
+    color: white;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+@media (max-width: 768px) {
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .hero-text h2 {
+        font-size: 26px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .hero-img {
+        height: 250px;
+        margin-top: 20px;
+    }
+
+    nav {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    nav div {
+        margin-top: 10px;
+    }
+
+    .feature-box {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .job-list {
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1 style="display:flex; align-items:center; gap:10px;">
+    <img src="chat logo.png" height="50" width="50" alt="UniPlace Logo">
+    UniPlace
+    </h1>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">Fields</a>
+        <a href="#">Internships</a>
+        <a href="#">Companies</a>
+        <a href="#">Login</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h2>Find Your Practical Training<br>and Internships Placement Easily</h2>
+        <p>Connect with companies, generate PT letters, and apply faster.</p>
+        <button href="#">Get Started</button>
+    </div>
+    <img src="stud.png" alt="Student" class="hero-img">
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Why Choose UniPlace?</h2>
+    <div class="feature-box">
+        <div class="card">
+            <h3>PT Letter Generator</h3>
+            <p>Generate your placement letter instantly.</p>
+        </div>
+
+        <div class="card">
+            <h3>Online & Physical Support</h3>
+            <p>Apply online or get guidance for physical applications.</p>
+        </div>
+
+        <div class="card">
+            <h3>Save Time</h3>
+            <p>No more moving around blindly. Everything in one place.</p>
+        </div>
+    </div>
+</section>
+
+<!-- JOB LISTINGS -->
+<section class="jobs">
+    <h2>Latest Opportunities</h2>
+    <div class="job-list">
+        
+        <div class="job">
+            <h3>Software Intern</h3>
+            <p>Company: Tech Ltd</p>
+            <p>Type: Online</p>
+            <button>Apply</button>
+        </div>
+
+        <div class="job">
+            <h3>Marketing Intern</h3>
+            <p>Company: Biz Group</p>
+            <p>Type: Physical</p>
+            <button>View Details</button>
+        </div>
+
+        <div class="job">
+            <h3>Engineering Intern</h3>
+            <p>Company: BuildCo</p>
+            <p>Type: Hybrid</p>
+            <button>Apply</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 UniPlace | Internship and Field Placement System</p>
+</footer>
+
+</body>
+</html>

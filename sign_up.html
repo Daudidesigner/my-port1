@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - UniPlace</title>
+<link rel="icon" type="image/png" href="chat logo.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BACKGROUND (YOUR STYLE IMPROVED) */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(rgba(12, 6, 95, 0.85), rgba(12, 6, 95, 0.85)),
+        url('stud.png') no-repeat center center/cover;
+
+    padding: 20px;
+}
+
+/* CONTAINER */
+.signup-container {
+    background: rgba(255, 255, 255, 0.95);
+    
+    padding: 30px;
+    width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.signup-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2563eb;
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #2563eb;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.back {
+    background: #ccc;
+}
+.back:hover {
+    background: gray;
+    box-shadow: 0 0 10px rgba(153,153,153,0.5);
+    color: white;
+}
+
+.continue {
+    background: #2563eb;
+    color: white;
+}
+
+.continue:hover {
+    background: #1e40af;
+    box-shadow: 0 0 10px rgba(37,99,235,0.5);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    .signup-container {
+        width: 100%;
+        max-width: 350px;
+        padding: 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+    <h2>Create Account</h2>
+
+    <form>
+
+        <div class="input-group">
+            <label>First Name</label>
+            <input title="Enter your first name" type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>Middle Name</label>
+            <input title="Enter your middle name" type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>Last Name</label>
+            <input title="Enter your last name" type="text" required>
+        </div>
+
+        <div class="input-group">
+            <label>Registration Number</label>
+            <input
+             type="text"
+             id="regNo"
+             name="reg"
+             placeholder="e.g. 2025-04-00001"
+             required
+             pattern="\d{4}-\d{2}-\d{5}"
+             title="Format: YYYY-XX-XXXXX (e.g. 2025-04-00001)">
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input title="Enter your email address" type="email" required>
+        </div>
+
+        <div class="input-group">
+           <label>College / School / Institution</label>
+         <select id="college" required title="Select your college/school/institution">
+           <option value="">Select College</option>
+           <option value="coet">College of Engineering and Technology(COET)</option>
+           <option value="coict">College of Information and Communication Technology (CoICT)</option>
+           <option value="conas">College of Natural and Applied Sciences (CoNAS)</option>
+           <option value="coss">College of Social Sciences (CoSS)</option>
+           <option value="cohu">College of Humanities (CoHU)</option>
+           <option value="udbs">University of Dar es Salaam Business School (UDBS)</option>
+           <option value="sol">School of Law (SOL)</option>
+           <option value="soed">School of Education (SOED)</option>
+           <option value="sjmc">School of Journalism and Mass Communication (SJMC)</option>
+           <option value="somg">School of Mines and Geosciences (SOMG)</option>
+           <option value="iks">Institute of Kiswahili Studies (IKS)</option>
+           <option value="ids">Institute of Development Studies (IDS)</option>
+           <option value="ci">Confucius Institute (CI)</option>
+         </select> 
+        </div>
+
+         <div class="input-group">
+           <label>Course / Programme</label>
+           <select id="course" required title="Select your course/programme">
+           <option value="">Select Course</option>
+           </select>
+        </div>
+
+        <div class="input-group">
+            <label>Current Year of Study</label>
+            <select title="Select your current year of study" required>
+                <option value="">Select Year</option>
+                <option>First Year</option>
+                <option>Second Year</option>
+                <option>Third Year</option>
+                <option>Fourth Year</option>
+            </select>
+        </div>
+
+        <div class="buttons">
+    <button type="button" class="btn back" onclick="goBack()">Back</button>
+    <button type="button" class="btn continue" onclick="goNext()">Continue</button>
+</div>
+    </form>
+</div>
+
+<script>
+const regInput = document.getElementById("regNo");
+const yearSelect = document.getElementById("studyYear");
+const form = document.querySelector("form");
+
+// current intake
+const currentIntake = new Date().getFullYear();
+
+/* =========================
+   1. FORM SUBMIT VALIDATION
+========================= */
+form.addEventListener("submit", function(e) {
+
+    const regValue = regInput.value.trim();
+
+    // UDSM format check
+    const regPattern = /^\d{4}-\d{2}-\d{5}$/;
+
+    if (!regPattern.test(regValue)) {
+        alert("Invalid Registration Number!\nUse format: 2025-04-00001");
+        regInput.focus();
+        e.preventDefault();
+        return;
+    }
+
+    const year = parseInt(regValue.substring(0,4));
+
+    if (year < 2000 || year > currentIntake) {
+        alert("Invalid Registration Year");
+        e.preventDefault();
+        return;
+    }
+});
+
+
+/* =========================
+   2. AUTO DETECT STUDY YEAR
+========================= */
+regInput.addEventListener("input", function () {
+
+    const value = regInput.value;
+    const regYear = parseInt(value.substring(0, 4));
+
+    if (!regYear) {
+        yearSelect.value = "";
+        return;
+    }
+
+    // ensure it's a 202X student system
+    if (regYear < 2020 || regYear > currentIntake) {
+        yearSelect.value = "";
+        return;
+    }
+
+    const studyLevel = currentIntake - regYear + 1;
+
+    switch (studyLevel) {
+        case 1:
+            yearSelect.value = "First Year";
+            break;
+        case 2:
+            yearSelect.value = "Second Year";
+            break;
+        case 3:
+            yearSelect.value = "Third Year";
+            break;
+        case 4:
+            yearSelect.value = "Fourth Year";
+            break;
+        default:
+            yearSelect.value = "";
+    }
+
+});
+</script>
+
+<script>
+const college = document.getElementById("college");
+const course = document.getElementById("course");
+
+const courses = {
+
+    coet: [
+        "Bachelor of Science in Chemical and Process Engineering",
+        "Bachelor of Science in Geomatics",
+        "Bachelor of Science in Civil Engineering",
+        "Bachelor of Science in Mechanical Engineering",
+        "Bachelor of Science in Electrical Engineering",
+        "Bachelor of Science in Industrial Engineering",
+        "Bachelor of Science in Chemical and Process Engineering",
+        "Bachelor of Science in Textile Engineering",
+        "Bachelor of Science in Textile Design and Technology",
+        "BSc in Quantity Surveying",
+        "BSc in Petroleum Engineering",
+        "Bachelor of Architecture"
+    ],
+
+    coict: [
+        "Bachelor of Science in Electronics Engineering",
+        "Bachelor of Science in Business Information Technology",
+        "Bachelor of Science in Computer Engineering and Information Technology",
+        "Bachelor of Science in Computer Science",
+        "Bachelor of Science in Telecommunication Engineering",
+    ],
+
+    conas: [
+        "Bachelor of Science in Applied Microbiology and Chemistry",
+        "Bachelor of Science in Chemistry and Physics",
+        "Bachelor of Science in Molecular Biology and Biotechnology",
+        "Bachelor of Science in Petroleum Chemistry",
+        "Bachelor of Science in Wildlife Science and Conservation",
+        "Bachelor of Science. with Education",
+        "Bachelor of Science in Chemistry",
+        "Bachelor of Science in Applied Zoology",
+        "Bachelor of Science in Microbiology",
+        "Bachelor of Science in Chemistry",
+        "Bachelor of Science in Botanical Sciences",
+        "Bachelor of Science in Mathematics and Statistics",
+        "Bachelor of Science in Actuarial Sciences"
+        
+
+    ],
+
+    coss: [
+        "Bachelor of Arts in Geography and Environmental Studies",
+        "Bachelor of Arts in Economics and Statistics",
+        "Bachelor of Arts in Library and Information Studies",
+        "Bachelor of Arts in Statistics",
+        "Bachelor of Arts in Sociology",
+        "Bachelor of Arts in Psychology",
+        "Bachelor of Arts in Political Science and Public Administration",
+        "Bachelor of Arts in Geography and Environmental Studies",
+        "Bachelor of Arts in Anthropology"
+
+    ],
+
+    cohu: [
+        "Bachelor of Arts in History Cultural Heritage Management and Tourism",
+        "Bachelor of Arts in Political Science and Public Administration",
+        "Bachelor of Arts in Literature",
+        "Bachelor of Arts in History and Political Science",
+        "Bachelor of Arts in Diplomatic and Military History",
+        "Bachelor of Arts in Language Studies",
+        "Bachelor of Arts in Communication Studies",
+        "Bachelor of Arts in Film and Television Studies",
+        "Certificate in Sign Language Interpretation",
+        "Bachelor of Arts with Education (Chinese and English)",
+        "Bachelor of Arts in Theatre Arts",
+        "Bachelor of Arts in Philosophy and Ethics",
+        "Bachelor of Arts in History",
+        "Bachelor of Arts in Heritage Management",
+        "Bachelor of Arts in Film and Television",
+        "Bachelor of Arts in Development Studies",
+        "Bachelor of Arts in Art and Design",
+        "Bachelor of Arts in Archeology and History",
+        "Bachelor of Arts in Archeology and Geography",
+        "Bachelor of Arts in Archeology"
+
+    ],
+
+    udbs: [
+        "Bachelor of Commerce in Accounting",
+        "Bachelor of Business Administration",
+        "Bachelor of Commerce in Human Resources Management",
+        "Bachelor of Commerce in Marketing",
+        "Bachelor of Commerce in Finance",
+        "Bachelor of Commerce in Tourism and Hospitality Management",
+        "Bachelor of Commerce in Banking and Financial Services",
+        "Bachelor of Business Administration (Evening Programme)"
+    ],
+
+    sol: [
+        "Bachelor of Laws (LLB)",
+        "Bachelor of Arts in Law Enforcement (BALE)"
+    ],
+
+    soed: [
+       "Bachelor of Education in Adult and Community Education",
+       "Bachelor of Education in Commerce",
+       "Bachelor of Education in Commerce",
+       "Bachelor of Education in Early Childhood Education",
+       "Bachelor of Education in Physical Education and Sport Sciences",
+       "Bachelor of Education in Psychology",
+       "Bachelor of Education in Science",
+       "Bachelor of Education in Science"
+    ],
+
+    sjmc: [
+        "Bachelor of Arts in Journalism",
+        "Bachelor of Arts in Mass Communication",
+        "Bachelor of Arts in Public Relations and Advertising"
+    ],
+
+    somg: [
+        "Bachelor of Science in Geology",
+        "Bachelor of Science in Mining Engineering",
+        "Bachelor of Science with Geology",
+        "Bachelor of Science Geology and Geothermal Resources",
+        "Bachelor of Science in Geophysics",
+        "Bachelor of Science in Mine Geology and survey*",
+        "Bachelor of Science Engineering Geology",
+        "Bachelor of Science Metallurgy and Mineral Processing Engineering",
+        "Bachelor of Science Petroleum Geology",
+        "Bachelor of Science Petroleum Engineering"
+    ],
+
+    iks: [
+        "BA KISWAHILI"
+    ],
+
+    ids: [
+        "Development Theory",
+        "Political Thought for Development"
+    ],
+
+    ci: [
+        "BACHELOR OF ARTS WITH EDUCATION (CHINESE AND ENGLISH)"
+    ]
+};
+
+college.addEventListener("change", function () {
+
+    const selected = this.value;
+
+    // reset courses
+    course.innerHTML = '<option value="">Select Course</option>';
+
+    if (courses[selected]) {
+        courses[selected].forEach(c => {
+            const option = document.createElement("option");
+            option.value = c;
+            option.textContent = c;
+            course.appendChild(option);
+        });
+    }
+
+});
+
+
+function goBack() {
+    window.location.href = "Login.html";
+}
+
+function goNext() {
+    window.location.href = "password_creation.html";
+}
+
+
+</script>
+
+
+</body>
+</html>
